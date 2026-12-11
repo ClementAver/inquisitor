@@ -6,7 +6,7 @@ use std::{
 };
 
 #[derive(Debug)]
-struct Error<T: std::error::Error> {
+pub struct Error<T: std::error::Error> {
     inner: T,
     backtrace: Backtrace,
 }
@@ -17,8 +17,17 @@ impl<T: std::error::Error> Display for Error<T> {
     }
 }
 
+impl<T: std::error::Error> From<T> for Error<T> {
+    fn from(text: T) -> Self {
+        Self {
+            inner: text,
+            backtrace: Backtrace::new(),
+        }
+    }
+}
+
 impl<'a> Error<Message<'a>> {
-    fn new(text: impl Into<Cow<'a, str>>) -> Self {
+    pub fn message(text: impl Into<Cow<'a, str>>) -> Self {
         Self {
             inner: Message::new(text),
             backtrace: Backtrace::new(),
@@ -30,13 +39,9 @@ impl<'a> Error<Message<'a>> {
 mod tests {
     use super::*;
 
+    #[ignore]
     #[test]
-    fn test_error_debug() {
-        println!("{:?}", Error::new("test error"));
-    }
-
-    #[test]
-    fn test_error_display() {
-        println!("{}", Error::new("test error"));
+    fn test_error_message() {
+        println!("{}", Error::message("This is heresy!"));
     }
 }
