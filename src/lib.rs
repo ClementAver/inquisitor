@@ -1,6 +1,7 @@
 mod error;
 #[cfg(feature = "json")]
 mod json;
+mod macros;
 mod message;
 mod result;
 
