@@ -14,7 +14,7 @@ macro_rules! bail {
 
 #[cfg(test)]
 mod tests {
-    use crate::{Result};
+    use crate::Result;
 
     #[test]
     fn test_message_macro() {

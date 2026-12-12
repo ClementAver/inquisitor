@@ -1,9 +1,6 @@
 use crate::message::Message;
 use backtrace::Backtrace;
-use std::{
-    borrow::Cow,
-    fmt::{Debug, Display, Formatter},
-};
+use std::fmt::{Debug, Display, Formatter};
 
 #[derive(Debug)]
 pub struct Error<T: std::error::Error> {
@@ -26,8 +23,8 @@ impl<T: std::error::Error> From<T> for Error<T> {
     }
 }
 
-impl<'a> Error<Message<'a>> {
-    pub fn message(text: impl Into<Cow<'a, str>>) -> Self {
+impl Error<Message> {
+    pub fn message(text: impl Into<String>) -> Self {
         Self {
             inner: Message::new(text),
             backtrace: Backtrace::new(),
