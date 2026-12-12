@@ -4,21 +4,20 @@ version = "0.1.0"
 edition = "2024"
 
 [features]
-json = ["dep:serde", "dep:serde_json"]
+json = ["dep:serde_json"]
 
 [dependencies.backtrace]
 version = "0.3"
 default-features = false
 features = ["std"]
 
-[dependencies.serde]
-version = "1.0"
-default-features = false
-features = ["derive"]
-optional = true
-
 [dependencies.serde_json]
 version = "1.0"
 default-features = false
 features = ["alloc"]
 optional = true
+
+[dev-dependencies.serde]
+version = "1.0"
+default-features = false
+features = ["derive"]
