@@ -20,6 +20,7 @@ impl<'a> WithJsonContext<'a> for serde_json::Error {
     }
 }
 
+#[allow(unused)]
 pub trait WithJsonContext<'a> {
     fn context(self, json: &str) -> Error<Message<'a>>;
 }
